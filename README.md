@@ -1,58 +1,58 @@
 # 📚 Book Downloader
 
-Скрипт для автоматичного завантаження книг з веб-переглядача та конвертації їх у PDF.
+A script that automatically downloads books from a web viewer and converts them into a single PDF file.
 
-## Як це працює
+## How it works
 
-1. Відкриває браузер і переходить на вказану сторінку книги
-2. Завантажує кожну сторінку як зображення напряму з сервера
-3. Перейменовує файли в правильному порядку
-4. Конвертує всі сторінки в один PDF файл
+1. Opens a browser and navigates to the book URL
+2. Downloads each page as an image directly from the server
+3. Renames files in the correct order
+4. Converts all pages into a single PDF file
 
-## Встановлення
+## Installation
 
-### Вимоги
+### Requirements
 - Python 3.8+
 - Google Chrome
-- ChromeDriver (версія має співпадати з Chrome)
+- ChromeDriver (version must match your Chrome version)
 
-### Залежності
+### Dependencies
 
 ```bash
 pip install selenium requests PyMuPDF
 ```
 
-## Структура проекту
+## Project structure
 
 ```
 downloader_book/
 │
-├── main.py            # Точка входу, запускай це
-├── browser_logic.py   # Selenium логіка, навігація і завантаження сторінок
-├── converter.py       # Перейменування файлів і конвертація в PDF
-├── config.py          # Посилання на книгу (вводиться при запуску)
+├── main.py            # Entry point, run this
+├── browser_logic.py   # Selenium logic, page navigation and image downloading
+├── converter.py       # File renaming and PDF conversion
+├── config.py          # Book URL (entered at runtime)
 │
-└── downloaded_books/  # Сюди зберігаються сторінки і готовий PDF
+└── downloaded_books/  # Pages and final PDF are saved here
 ```
 
-## Запуск
+## Usage
 
 ```bash
 python main.py
 ```
 
-При запуску програма запитає URL книги:
+The script will ask for the book URL:
 
 ```
 Enter the URL of the book: https://...
 ```
 
-Після завершення в папці `downloaded_books` з'явиться `final_document.pdf`.
+When finished, `final_document.pdf` will appear in the `downloaded_books` folder.
 
-## Залежності
+## Dependencies
 
-| Бібліотека | Навіщо |
-|------------|--------|
-| `selenium` | Керування браузером, навігація по сторінках |
-| `requests` | Завантаження зображень з сервера |
-| `PyMuPDF` (`fitz`) | Конвертація зображень у PDF |
+| Library | Purpose |
+|---------|---------|
+| `selenium` | Browser automation, page navigation |
+| `requests` | Downloading images from the server |
+| `PyMuPDF` (`fitz`) | Converting images to PDF |

@@ -9,11 +9,12 @@ def rename_files(folder):
             new_name = f"page_{int(num_part):03d}.png"
             old_path = os.path.join(folder, filename)
             new_path = os.path.join(folder, new_name)
-            if old_path != new_path:
-                if os.path.exists(new_path):
-                    os.remove(new_path)
-                os.rename(old_path, new_path)
-                print(f"Renamed: {filename} -> {new_name}")
+            if old_path == new_path:
+                continue
+            if os.path.exists(new_path):
+                os.remove(new_path)
+            os.rename(old_path, new_path)
+            print(f"Renamed: {filename} -> {new_name}")
         except ValueError:
             continue
 
@@ -31,8 +32,8 @@ def images_to_pdf(folder, output_filename="final_document.pdf"):
         imgpdf = fitz.open("pdf", pdfbytes)
         doc.insert_pdf(imgpdf)
         imgdoc.close()
-        print(f"Додано: {img}")
+        print(f"Added: {img}")
 
     doc.save(output_path)
     doc.close()
-    print(f"Готово! PDF збережено: {output_path}")
+    print(f"Done! PDF saved: {output_path}")

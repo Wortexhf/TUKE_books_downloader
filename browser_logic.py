@@ -16,11 +16,10 @@ def make_driver():
 
 
 def download_image(driver, img_element, file_path):
-    # беремо src і качаємо картинку через requests з куками браузера
     src = img_element.get_attribute("src")
     cookies = {c['name']: c['value'] for c in driver.get_cookies()}
     base_url = driver.current_url.split('?')[0]
-    
+
     if src.startswith("?"):
         full_url = base_url + src
     else:
